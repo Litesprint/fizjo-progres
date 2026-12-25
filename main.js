@@ -185,4 +185,19 @@
       showNote('Otwieram WhatsApp z gotową wiadomością – wystarczy kliknąć „Wyślij”. Jeśli nic się nie otworzyło, zadzwoń: 606 139 572.', true);
     });
   }
+  /* ---- voucher: przełączanie wersji graficznej ---- */
+  var vMain = $('#voucher-main');
+  $$('.voucher-pick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-v');
+      $$('.voucher-pick button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      vMain.classList.add('swap');
+      setTimeout(function () {
+        vMain.onload = function () { vMain.classList.remove('swap'); };
+        vMain.srcset = '/assets/voucher-' + v + '-450.webp 450w, /assets/voucher-' + v + '.webp 900w';
+        vMain.src = '/assets/voucher-' + v + '.webp';
+        vMain.alt = 'Voucher na fizjoterapię domową Fizjo-Progres – ' + b.getAttribute('data-alt');
+      }, 200);
+    });
+  });
 })();
