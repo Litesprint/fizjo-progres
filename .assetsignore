@@ -3,3 +3,8 @@
 .gitattributes
 .assetsignore
 wrangler.jsonc
+_referencja
+*.md
+*.cmd
+node_modules
+.wrangler
